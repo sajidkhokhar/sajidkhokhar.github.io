@@ -1,1066 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sajid Khokhar | iOS Developer Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Sajid Khokhar, a professional iOS Developer specializing in Swift, SwiftUI, UIKit, AI integrations, and production-grade Apple ecosystem applications." />
-  <link rel="stylesheet" href="style.css" />
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sajid Khokhar | iOS Developer</title>
+<meta name="description" content="Sajid Khokhar, iOS developer in Ahmedabad, India. 9 apps live on the App Store.">
+<meta property="og:title" content="Sajid Khokhar | iOS Developer">
+<meta property="og:description" content="I build iOS apps with Swift and SwiftUI. 9 apps live on the App Store.">
+<meta property="og:image" content="https://sajidkhokhar.github.io/image.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0b; --card:#131313; --line:#202020; --text:#ececec; --muted:#8d8d8d; --dim:#5a5a5a; --green:#4ade80; --max:720px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:"Geist",-apple-system,BlinkMacSystemFont,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
 
+  .topbar { border-bottom:1px solid var(--line); text-align:center; font-size:14px; color:var(--muted); padding:10px 16px; }
+  .tag-open { display:inline-block; border:1px solid var(--muted); border-radius:999px; font-size:10px; font-weight:600; letter-spacing:.06em; padding:1px 7px; margin-right:8px; color:var(--text); vertical-align:1px; }
+
+  nav { position:sticky; top:12px; z-index:10; max-width:var(--max); margin:12px auto 0; padding:0 24px; }
+  .nav { display:flex; align-items:center; justify-content:space-between; background:rgba(26,26,26,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid #2a2a2a; border-radius:999px; padding:8px 8px 8px 10px; }
+  .logo { width:36px; height:36px; border-radius:10px; background:#000; border:1px solid #333; display:grid; place-items:center; font-weight:600; position:relative; }
+  .logo::after { content:""; position:absolute; top:7px; right:7px; width:5px; height:5px; border-radius:50%; background:var(--green); }
+  .links { display:flex; gap:24px; font-size:15px; color:var(--muted); }
+  .links a:hover { color:var(--text); }
+  .btn { display:inline-block; background:var(--text); color:#0b0b0b; font-weight:600; font-size:15px; padding:10px 20px; border-radius:999px; transition:opacity .2s; }
+  .btn:hover { opacity:.85; }
+  .link { font-weight:500; }
+  .link:hover { opacity:.7; }
+
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  .hero { border-top:0; padding-top:88px; }
+  .avatar { width:88px; height:88px; border-radius:50%; object-fit:cover; filter:grayscale(1); border:1px solid #2a2a2a; }
+  h1 { font-size:clamp(34px,6vw,50px); line-height:1.12; letter-spacing:-.025em; font-weight:600; margin:28px 0 18px; }
+  h2 { font-size:28px; letter-spacing:-.02em; font-weight:600; margin-bottom:10px; }
+  .lead { color:var(--muted); font-size:19px; }
+  .actions { display:flex; align-items:center; gap:24px; margin-top:30px; flex-wrap:wrap; }
+  .status { display:flex; align-items:center; gap:10px; margin-top:32px; font-size:14px; color:var(--muted); }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(74,222,128,.12); }
+
+  .apps { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:28px; }
+  .app { display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; transition:border-color .2s, transform .2s; }
+  .app:hover { border-color:#383838; transform:translateY(-1px); }
+  .app img { flex:none; width:56px; height:56px; border-radius:13px; background:#1d1d1d; }
+  .app h3 { font-size:16px; font-weight:600; line-height:1.3; }
+  .app p { font-size:14px; color:var(--muted); line-height:1.4; margin-top:2px; }
+  .arrow { margin-left:auto; color:var(--dim); }
+  .more { display:inline-block; margin-top:22px; color:var(--muted); font-size:15px; }
+  .more:hover { color:var(--text); }
+
+  .timeline { margin-top:24px; }
+  .row { display:grid; grid-template-columns:140px 1fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .when { color:var(--dim); font-size:15px; }
+  .row h3 { font-size:17px; font-weight:600; }
+  .row p { color:var(--muted); font-size:15px; margin-top:2px; }
+
+  .contact { margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 22px; }
+  .c-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:15px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .c-row:last-child { border-bottom:0; }
+  .c-row .label { color:var(--dim); }
+  .c-row a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .copy { background:none; border:1px solid #333; color:var(--muted); font:inherit; font-size:12px; border-radius:999px; padding:2px 10px; cursor:pointer; margin-left:8px; }
+  .copy:hover { color:var(--text); border-color:#555; }
+
+  footer { border-top:1px solid var(--line); padding:30px 0 46px; color:var(--dim); font-size:14px; }
+
+  .reveal { opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+
+  @media (max-width:640px) {
+    body { font-size:16px; }
+    .links { display:none; }
+    section { padding:56px 0; }
+    .hero { padding-top:60px; }
+    .lead { font-size:17px; }
+    .apps { grid-template-columns:1fr; }
+    .row { grid-template-columns:1fr; gap:2px; }
+    .c-row { flex-direction:column; align-items:flex-start; gap:2px; }
+  }
+</style>
+</head>
 <body>
 
-  <!-- Animated Background FX Layer -->
-  <div class="bg-fx" aria-hidden="true">
-    <span class="fx-orb fx-orb-1"></span>
-    <span class="fx-orb fx-orb-2"></span>
-    <span class="fx-orb fx-orb-3"></span>
-    <span class="fx-grid"></span>
+<div class="topbar"><span class="tag-open">OPEN</span>Available for new projects</div>
+
+<nav>
+  <div class="nav">
+    <a href="#top" class="logo" aria-label="Home">s</a>
+    <div class="links">
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+      <a href="Sajid_Khokhar.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+    <a href="#contact" class="btn">Contact</a>
   </div>
+</nav>
 
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Header & Navigation -->
-  <header class="header" id="header">
-    <div class="container nav-container">
-      <a href="#" class="logo" id="nav-logo">
-        <img src="image.jpg" alt="Sajid Khokhar" class="logo-avatar" />
-        Sajid Khokhar
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="nav-menu" id="nav-menu">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#resume" class="nav-link">Resume</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <a href="#contact" class="nav-cta">Hire Me</a>
-      </nav>
-
-      <!-- Mobile Menu Toggle -->
-      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-menu">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-close"
-          style="display: none;">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img src="image.jpg" alt="Sajid Khokhar" class="avatar" width="88" height="88">
+      <h1>Hi, I’m Sajid. I build iOS apps with Swift and SwiftUI.</h1>
+      <p class="lead">iOS developer at Pixster Studio in Ahmedabad, India. I design, build and ship my own apps on the App Store.</p>
+      <div class="actions">
+        <a href="#apps" class="btn">See my apps</a>
+        <a href="#contact" class="link">Get in touch →</a>
+      </div>
+      <div class="status"><span class="dot"></span>9 apps live on the App Store</div>
     </div>
+  </section>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#projects" class="mobile-link">Projects</a>
-      <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#education" class="mobile-link">Education</a>
-      <a href="#resume" class="mobile-link">Resume</a>
-      <a href="#skills" class="mobile-link">Skills</a>
-      <a href="#contact" class="mobile-link">Contact</a>
-      <a href="#contact" class="btn btn-primary" style="margin-top: 12px; width: 100%;">Hire Me</a>
+  <section id="apps">
+    <div class="wrap reveal">
+      <h2>My apps</h2>
+      <p class="lead">Published on the App Store as Sajid A Khokhar.</p>
+      <div class="apps">
+        <a class="app" href="https://apps.apple.com/app/stack-shift-block-puzzle-game/id6830176516" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0c/4f/d2/0c4fd2c8-416c-1630-21ab-b9d07357df1c/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>Stack Shift</h3><p>Block puzzle game you can play hands-free</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/axio-money-expense-tracker/id6780629197" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2d/44/c2/2d44c2a8-1b5b-9f39-6f9d-dce7151b2a62/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>Axio Money</h3><p>Expense tracker and budget planner</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/habit-tracker-goals-habon/id6828774437" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/30/bb/ae/30bbaed3-5384-d496-cbd2-7f116697ead2/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>Habon</h3><p>Habit tracker, goals and daily streaks</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/smartpet-pet-care-tracker/id6806553946" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/1c/58/a51c5891-4893-27f0-9708-eb667e0e4668/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>SmartPet</h3><p>Pet care, health and feeding log</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/fotolic-photo-editor-resizer/id6824453815" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/49/26/20/4926209f-0885-3bb7-28d4-e51cde6126cf/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>Fotolic</h3><p>Photo editor, resizer and compressor</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/perclick-self-timer-camera/id6819964118" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6f/9c/b7/6f9cb744-bf19-ce8f-51a3-9e7fd006707d/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>PerClick</h3><p>Self-timer camera with pose guides</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/civicprep-us-citizenship-test/id6833412998" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/d2/63/3ad26388-0a44-16ff-9ca9-3b7f9220ade9/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>CivicPrep</h3><p>US citizenship civics test prep</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/ham-radio-prep-fcc-exam-study/id6841849321" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/5a/31/b95a311d-4929-2c7f-3da6-e2cd84e5093b/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>Ham Radio Prep</h3><p>FCC exam study for Technician and General</p></div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="app" href="https://apps.apple.com/app/vin-check-car-loan-deduction/id6839541271" target="_blank" rel="noopener">
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/7c/fc/707cfc20-5e01-a32e-21e2-98ad10af0a9c/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="" width="56" height="56" loading="lazy">
+          <div><h3>VIN Check</h3><p>VIN decoder and car loan deduction scanner</p></div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+      <a class="more" href="https://apps.apple.com/us/developer/sajid-a-khokhar/id6780629199" target="_blank" rel="noopener">View developer profile on the App Store ↗</a>
     </div>
-  </header>
+  </section>
 
-  <!-- Main Content -->
-  <main>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
-      <div class="container hero-container">
-        <div class="reveal">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span class="badge-text">Available for new opportunities</span>
-          </div>
-
-          <h1 class="hero-title">
-            Building the Future of iOS, <br />
-            <span class="hero-gradient-text">One Pixel at a Time.</span>
-          </h1>
-
-          <p class="hero-desc">
-            I'm <strong>Sajid Khokhar</strong>, an iOS Developer specializing in Swift, SwiftUI, AI integrations, and
-            production-grade Apple ecosystem applications.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              Hire Me
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="#projects" class="btn btn-secondary">View Projects</a>
-            <a href="Sajid_Khokhar.pdf" target="_blank" class="btn btn-secondary trigger-resume-modal">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              Resume
-            </a>
-            <a href="mailto:khokharsajid166@gmail.com" class="btn-icon-only" aria-label="Send Email">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">About Me</h2>
-          <p class="section-subtitle">iOS Developer specializing in Swift, SwiftUI, AI integrations, and
-            production-grade Apple ecosystem applications.</p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="about-grid">
-          <!-- Bio -->
-          <div class="about-bio reveal">
-            <div class="location-tag">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Ahmedabad, Gujarat, India</span>
-            </div>
-            <p>
-              With <strong>2+ years of hands-on experience</strong>, I build production-grade iOS and macOS applications
-              across AI, health, productivity, and media domains.
-            </p>
-            <p>
-              I am highly skilled in <strong>Swift, SwiftUI, UIKit, Firebase</strong>, and complex API integrations. I
-              have extensive experience implementing subscription systems and handling end-to-end App Store deployments.
-            </p>
-            <p>
-              My focus is always on developing complete applications from architecture to launch, prioritizing
-              performance, scalability, and delivering modern, fluid user experiences that feel native to the Apple
-              ecosystem.
-            </p>
-          </div>
-
-          <!-- Skills Sidebar -->
-          <div class="skills-sidebar reveal delay-200">
-            <div class="core-skills-grid">
-              <div class="skill-card">
-                <div class="skill-card-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                  </svg>
-                </div>
-                <h3>iOS & macOS</h3>
-                <p>SwiftUI, UIKit, AppKit</p>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
-                  </svg>
-                </div>
-                <h3>Data & Storage</h3>
-                <p>Core Data, Realm, Local Persistence</p>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-                  </svg>
-                </div>
-                <h3>Backend & APIs</h3>
-                <p>Firebase, REST, AI APIs</p>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 16l4-4-4-4"></path>
-                    <path d="M6 8l-4 4 4 4"></path>
-                    <path d="M14.5 4l-5 16"></path>
-                  </svg>
-                </div>
-                <h3>Architecture</h3>
-                <p>MVVM, Clean Architecture</p>
-              </div>
-            </div>
-
-            <div class="tools-box">
-              <h3>Tools & Technologies</h3>
-              <div class="tags-flex">
-                <span class="tag">Xcode</span>
-                <span class="tag">Git</span>
-                <span class="tag">Postman</span>
-                <span class="tag">Figma</span>
-                <span class="tag">TestFlight</span>
-                <span class="tag">App Store Connect</span>
-                <span class="tag">Firebase</span>
-                <span class="tag">Qonversion</span>
-                <span class="tag">Singular SDK</span>
-                <span class="tag">Spotify API</span>
-                <span class="tag">Google APIs</span>
-                <span class="tag">Meta Ads</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects bg-dark-alt" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">A selection of production-grade iOS and macOS applications I've built, focusing on
-            performance, architecture, and premium user experiences.</p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: Translate AI -->
-          <article class="project-card p-gradient-blue-purple reveal">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">Translate AI</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                        <path
-                          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" />
-                      </svg>
-                      iOS
-                    </span>
-                    <span class="badge">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
-                      </svg>
-                      macOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">AI-powered translation application supporting text, image, PDF, and live camera
-                translation with offline mode, speech playback, smart suggestions, and real-time conversation features.
-              </p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>Text Translation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Image Translation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>PDF Translation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Live Camera Translation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Offline Mode</li>
-                    <li class="feature-item"><span class="feature-dot"></span>AI Summaries</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Speech Playback</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Real-time Conversation</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">CoreML</span>
-                  <span class="tech-tag">Firebase</span>
-                  <span class="tech-tag">AVFoundation</span>
-                  <span class="tech-tag">AI APIs</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Playlist Manager -->
-          <article class="project-card p-gradient-green-emerald reveal delay-100">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">Playlist Manager</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                        <path
-                          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" />
-                      </svg>
-                      iOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">Cross-platform playlist transfer application supporting Apple Music, Spotify, and
-                Amazon Music with collaborative playlist management and real-time synchronization.</p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>Spotify Integration</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Apple Music Integration</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Amazon Music Integration</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Real-time Sync</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Collaborative Playlists</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Permission Management</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">Firebase</span>
-                  <span class="tech-tag">Spotify API</span>
-                  <span class="tech-tag">Apple Music API</span>
-                  <span class="tech-tag">Amazon Music API</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Scribble AI -->
-          <article class="project-card p-gradient-indigo-blue reveal">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">Scribble AI</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                        <path
-                          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" />
-                      </svg>
-                      iOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">AI-powered sketch-to-art generation app with modern SwiftUI interface and advanced
-                image processing capabilities.</p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>Sketch to Art</li>
-                    <li class="feature-item"><span class="feature-dot"></span>AI Image Generation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Modern UI</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Image Processing</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">CoreImage</span>
-                  <span class="tech-tag">AI Image APIs</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Meal Planner & Caloric -->
-          <article class="project-card p-gradient-orange-red reveal delay-100">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">Meal Planner & Caloric</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                        <path
-                          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" />
-                      </svg>
-                      iOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">Personalized nutrition and calorie tracking application with BMI calculation,
-                nutrient analysis, and dietary goal management.</p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>BMI Calculation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Calorie Tracking</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Meal Recommendations</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Nutrient Analysis</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Goal Management</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">Firebase</span>
-                  <span class="tech-tag">Nutrition APIs</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 5: Mail for Gmail -->
-          <article class="project-card p-gradient-yellow-orange reveal">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">Mail for Gmail</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
-                      </svg>
-                      macOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">Native macOS Gmail menu bar application with inbox access, thread navigation,
-                compose support, and Google OAuth integration.</p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>Gmail Access</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Thread Navigation</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Compose Mail</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Google OAuth</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Native macOS Experience</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">AppKit</span>
-                  <span class="tech-tag">Google APIs</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 6: SnoreIQ / Fasting App -->
-          <article class="project-card p-gradient-pink-rose reveal delay-100">
-            <div class="project-content">
-              <div class="project-header">
-                <div>
-                  <h3 class="project-title">SnoreIQ / Fasting App</h3>
-                  <div class="platform-badges">
-                    <span class="badge">
-                      <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                        <path
-                          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.58 2.95-1.39z" />
-                      </svg>
-                      iOS
-                    </span>
-                  </div>
-                </div>
-                <div class="project-links"></div>
-              </div>
-              <p class="project-desc">Worked on UI/UX improvements and feature enhancements for live App Store
-                applications focused on snore tracking, fasting, and ingredient analysis.</p>
-              <div class="project-footer">
-                <div class="features-box">
-                  <span class="features-label">Key Features</span>
-                  <ul class="features-list">
-                    <li class="feature-item"><span class="feature-dot"></span>AI Snore Tracking</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Fasting Tracking</li>
-                    <li class="feature-item"><span class="feature-dot"></span>Ingredient Scanner</li>
-                    <li class="feature-item"><span class="feature-dot"></span>UI/UX Revamp</li>
-                  </ul>
-                </div>
-                <div class="tech-tags">
-                  <span class="tech-tag">Swift</span>
-                  <span class="tech-tag">SwiftUI</span>
-                  <span class="tech-tag">UIKit</span>
-                  <span class="tech-tag">Firebase</span>
-                  <span class="tech-tag">Subscription Management</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="experience" id="experience">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">My professional journey in building robust iOS applications and delivering value.
-          </p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="experience-layout">
-          <!-- Timeline -->
-          <div class="timeline reveal">
-            <!-- Job 1: Pixster Studio -->
-            <div class="timeline-item">
-              <div class="timeline-period">Jun 2023 - Present</div>
-              <div class="timeline-content">
-                <h3 class="timeline-role">iOS Developer</h3>
-                <h4 class="timeline-company">Pixster Studio</h4>
-                <p class="timeline-desc">Engineered and shipped multiple production iOS and macOS applications.</p>
-                <ul class="timeline-achievements">
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Built AI-powered features
-                    including real-time translation and smart suggestions.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Integrated Qonversion for
-                    subscriptions, trials, and receipt validation.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Configured Firebase services
-                    including Auth, Firestore, Crashlytics, Analytics, and Cloud Functions.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Implemented A/B testing and
-                    marketing attribution using Singular SDK and Meta Ads.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Developed offline-first
-                    application experiences with local persistence.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Managed App Store deployment
-                    workflows, TestFlight, and provisioning profiles.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Collaborated with Figma design
-                    teams to improve UI/UX and retention.</li>
-                </ul>
-                <div class="timeline-tech">
-                  <span>Tech Stack:</span> Swift, SwiftUI, UIKit, Firebase, Qonversion, REST APIs, AI APIs, App Store
-                  Connect
-                </div>
-              </div>
-            </div>
-
-            <!-- Job 2: Yudiz Solutions -->
-            <div class="timeline-item">
-              <div class="timeline-period">Jan 2023 - Jun 2023</div>
-              <div class="timeline-content">
-                <h3 class="timeline-role">iOS Developer Intern</h3>
-                <h4 class="timeline-company">Yudiz Solutions</h4>
-                <p class="timeline-desc">Collaborated within an agile iOS development team.</p>
-                <ul class="timeline-achievements">
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Built UI components and
-                    navigation flows using Swift and UIKit.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Worked with REST API integrations
-                    in production projects.</li>
-                  <li class="achievement-item"><span class="achievement-bullet"></span>Developed and tested multiple
-                    feature modules.</li>
-                </ul>
-                <div class="timeline-tech">
-                  <span>Tech Stack:</span> Swift, UIKit, REST APIs
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sidebar Highlights -->
-          <div class="sidebar-container reveal delay-300">
-            <aside class="sidebar-card">
-              <h3 class="sidebar-title">Career Highlights</h3>
-              <div class="highlights-list">
-                <div class="highlight-row">
-                  <div class="highlight-icon-box">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="highlight-num">2+</div>
-                    <div class="highlight-text">Years Experience</div>
-                  </div>
-                </div>
-                <div class="highlight-row">
-                  <div class="highlight-icon-box">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="8" r="7"></circle>
-                      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="highlight-num">10+</div>
-                    <div class="highlight-text">Apps Shipped</div>
-                  </div>
-                </div>
-                <div class="highlight-row">
-                  <div class="highlight-icon-box">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="3" width="12" height="14" rx="2"></rect>
-                      <line x1="8" y1="21" x2="8.01" y2="21"></line>
-                      <rect x="16" y="8" width="6" height="12" rx="2"></rect>
-                      <line x1="19" y1="16" x2="19.01" y2="16"></line>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="highlight-num">iOS & macOS</div>
-                    <div class="highlight-text">Apple Ecosystem</div>
-                  </div>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="education bg-dark-alt" id="education">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Education</h2>
-          <p class="section-subtitle">My academic background and qualifications.</p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="education-grid">
-          <article class="education-card reveal">
-            <div class="education-glow"></div>
-            <div class="education-icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-              </svg>
-            </div>
-            <h3 class="education-degree">M.Sc. Information Technology</h3>
-            <h4 class="education-college">GLS University</h4>
-            <div class="education-details">
-              <div class="edu-meta">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                <span>2023</span>
-              </div>
-              <div class="edu-meta">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>Ahmedabad</span>
-              </div>
-              <span class="percentage-badge">79%</span>
-            </div>
-          </article>
-
-          <article class="education-card reveal delay-200">
-            <div class="education-glow"></div>
-            <div class="education-icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
-              </svg>
-            </div>
-            <h3 class="education-degree">Bachelor of Computer Applications</h3>
-            <h4 class="education-college">JG College of Computer Applications, Gujarat University</h4>
-            <div class="education-details">
-              <div class="edu-meta">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                <span>2021</span>
-              </div>
-              <div class="edu-meta">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>Ahmedabad</span>
-              </div>
-              <span class="percentage-badge">81%</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resume Section -->
-    <section class="resume bg-dark-alt" id="resume">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Resume</h2>
-          <p class="section-subtitle">View or download my detailed professional resume to learn more about my background, skills, and experience.</p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="resume-grid reveal">
-          <!-- Left side: Interactive Mock Preview -->
-          <div class="resume-preview-card">
-            <div class="resume-preview-header">
-              <div class="preview-dot red"></div>
-              <div class="preview-dot yellow"></div>
-              <div class="preview-dot green"></div>
-              <span class="preview-title">Sajid_Khokhar_Resume.pdf</span>
-            </div>
-            <div class="resume-preview-body">
-              <div class="preview-name">Sajid Khokhar</div>
-              <div class="preview-role">iOS Developer</div>
-              <div class="preview-divider"></div>
-              <div class="preview-section">
-                <span class="preview-section-title">Experience</span>
-                <div class="preview-item">
-                  <div class="preview-item-header">
-                    <strong>iOS Developer</strong>
-                    <span>Pixster Studio</span>
-                  </div>
-                  <p>Jun 2023 - Present | Ahmedabad</p>
-                </div>
-                <div class="preview-item">
-                  <div class="preview-item-header">
-                    <strong>iOS Developer Intern</strong>
-                    <span>Yudiz Solutions</span>
-                  </div>
-                  <p>Jan 2023 - Jun 2023 | Ahmedabad</p>
-                </div>
-              </div>
-              <div class="preview-section">
-                <span class="preview-section-title">Education</span>
-                <div class="preview-item">
-                  <div class="preview-item-header">
-                    <strong>M.Sc. Information Technology</strong>
-                    <span>GLS University</span>
-                  </div>
-                  <p>2023 | 79%</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right side: Actions -->
-          <div class="resume-actions-box">
-            <h3 class="resume-box-title">Get My Resume</h3>
-            <p class="resume-box-desc">
-              My resume provides a comprehensive overview of my experience in the Apple ecosystem, my key technical proficiencies, and my past achievements.
-            </p>
-            <div class="resume-download-actions">
-              <a href="Sajid_Khokhar.pdf" target="_blank" class="btn btn-primary resume-action-btn trigger-resume-modal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                View Full Resume
-              </a>
-              <a href="Sajid_Khokhar.pdf" download="Sajid_Khokhar.pdf" class="btn btn-secondary resume-action-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Download PDF
-              </a>
-            </div>
-            <div class="resume-meta-info">
-              <div class="meta-info-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>ATS-optimized format</span>
-              </div>
-              <div class="meta-info-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Updated for 2026</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Proficiency Section -->
-    <section class="skills" id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Technical Proficiency</h2>
-          <p class="section-subtitle">A comprehensive overview of my technical skills, tools, and areas of expertise in
-            the Apple ecosystem.</p>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="skills-bars-grid">
-          <div class="skills-category-card reveal">
-            <h3 class="skills-category-title">Languages & Frameworks</h3>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Swift</span><span class="skill-pct">95%</span>
-              </div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">SwiftUI</span><span class="skill-pct">95%</span>
-              </div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">UIKit</span><span class="skill-pct">88%</span>
-              </div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="88%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Combine</span><span class="skill-pct">82%</span>
-              </div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="82%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Objective-C</span><span
-                  class="skill-pct">70%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="70%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-category-card reveal delay-200">
-            <h3 class="skills-category-title">Backend & Tools</h3>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Firebase Auth & Firestore</span><span
-                  class="skill-pct">90%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="90%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Xcode & TestFlight</span><span
-                  class="skill-pct">95%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Git & Version Control</span><span
-                  class="skill-pct">92%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="92%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Crashlytics & Analytics</span><span
-                  class="skill-pct">85%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="85%"></div>
-              </div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-labels"><span class="skill-name">Postman & API Testing</span><span
-                  class="skill-pct">85%</span></div>
-              <div class="skill-track">
-                <div class="skill-fill animate-bar" data-width="85%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skills-tags-grid">
-          <div class="skills-tag-category reveal">
-            <h4>APIs & SDKs</h4>
-            <div class="tags-flex">
-              <span class="tag">Spotify API</span>
-              <span class="tag">Google APIs</span>
-              <span class="tag">YouTube API</span>
-              <span class="tag">Amazon Music API</span>
-              <span class="tag">Qonversion</span>
-              <span class="tag">Singular SDK</span>
-              <span class="tag">Meta Ads</span>
-            </div>
-          </div>
-          <div class="skills-tag-category reveal delay-100">
-            <h4>Core Expertise</h4>
-            <div class="tags-flex">
-              <span class="tag">AI Integration</span>
-              <span class="tag">App Store Deployment</span>
-              <span class="tag">Subscription Management</span>
-              <span class="tag">Performance Optimization</span>
-              <span class="tag">Offline Support</span>
-              <span class="tag">A/B Testing</span>
-            </div>
-          </div>
-          <div class="skills-tag-category reveal delay-200">
-            <h4>Platforms</h4>
-            <div class="tags-flex">
-              <span class="tag">iOS</span>
-              <span class="tag">macOS</span>
-              <span class="tag">Apple Ecosystem</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-info-only reveal">
-          <div class="section-header" style="margin-bottom: 0;">
-            <h2 class="section-title">Let's Build Something Amazing Together.</h2>
-            <p class="section-subtitle" style="margin-top: 16px;">Currently open for new opportunities. Whether you have
-              a question or just want to say hi, I'll try my best to get back to you!</p>
-            <div class="section-line"></div>
-          </div>
-
-          <!-- Contact Channels — email, phone, location, LinkedIn all unified -->
-          <div class="contact-channels">
-
-            <!-- Email -->
-            <a href="mailto:khokharsajid166@gmail.com" class="contact-card">
-              <div class="contact-icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-card-label">Email</div>
-                <div class="contact-card-value">khokharsajid166@gmail.com</div>
-              </div>
-            </a>
-
-            <!-- Phone -->
-            <a href="tel:+917016817437" class="contact-card">
-              <div class="contact-icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                  </path>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-card-label">Phone</div>
-                <div class="contact-card-value">+91 70168 17437</div>
-              </div>
-            </a>
-
-            <!-- Location -->
-            <div class="contact-card">
-              <div class="contact-icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-card-label">Location</div>
-                <div class="contact-card-value">Ahmedabad, Gujarat, India</div>
-              </div>
-            </div>
-
-            <!-- LinkedIn — same card style as above -->
-            <a href="https://www.linkedin.com/in/sajid-khokhar-8a3461150" target="_blank" rel="noopener noreferrer"
-              class="contact-card contact-card-linkedin">
-              <div class="contact-icon-box">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="contact-card-label">LinkedIn</div>
-                <div class="contact-card-value">sajid-khokhar</div>
-              </div>
-              <!-- External link arrow -->
-              <svg class="contact-card-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-copyright" id="footer-year-target">
-        &copy; 2026 Sajid Khokhar. All rights reserved.
-      </div>
-      <div class="footer-designer">
-        Designed & Built with <span class="heart-icon">&hearts;</span>
+  <section id="about">
+    <div class="wrap reveal">
+      <h2>About</h2>
+      <p class="lead">I build iOS and macOS apps end to end, from architecture to App Store release, with Firebase, subscriptions and AI features.</p>
+      <div class="timeline">
+        <div class="row"><div class="when">2023 – Now</div><div><h3>iOS Developer · Pixster Studio</h3><p>Shipping iOS and macOS apps for real customers.</p></div></div>
+        <div class="row"><div class="when">2023</div><div><h3>iOS Developer Intern · Yudiz Solutions</h3><p>Swift, UIKit and REST APIs.</p></div></div>
+        <div class="row"><div class="when">2023</div><div><h3>M.Sc. Information Technology</h3><p>GLS University, Ahmedabad</p></div></div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Resume Modal Viewer -->
-  <div class="resume-modal" id="resume-modal" aria-hidden="true">
-    <div class="resume-modal-overlay" id="resume-modal-overlay"></div>
-    <div class="resume-modal-container">
-      <div class="resume-modal-header">
-        <h3 class="resume-modal-title">Sajid Khokhar - Resume</h3>
-        <button class="resume-modal-close" id="resume-modal-close" aria-label="Close resume viewer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="resume-modal-body">
-        <iframe src="Sajid_Khokhar.pdf" class="resume-iframe" title="Sajid Khokhar Resume"></iframe>
+  <section id="contact">
+    <div class="wrap reveal">
+      <h2>Contact</h2>
+      <p class="lead">Have a project or role in mind? Send me a message.</p>
+      <div class="contact">
+        <div class="c-row"><span class="label">Email</span><span><a href="mailto:khokharsajid166@gmail.com">khokharsajid166@gmail.com</a><button class="copy" data-copy="khokharsajid166@gmail.com">Copy</button></span></div>
+        <div class="c-row"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/sajid-khokhar-8a3461150" target="_blank" rel="noopener">sajid-khokhar ↗</a></div>
+        <div class="c-row"><span class="label">App Store</span><a href="https://apps.apple.com/us/developer/sajid-a-khokhar/id6780629199" target="_blank" rel="noopener">Sajid A Khokhar ↗</a></div>
+        <div class="c-row"><span class="label">Resume</span><a href="Sajid_Khokhar.pdf" target="_blank" rel="noopener">Download PDF ↗</a></div>
       </div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <script src="script.js"></script>
+<footer><div class="wrap">© <span id="year">2026</span> Sajid Khokhar</div></footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      try { navigator.clipboard.writeText(b.dataset.copy).then(done, done); } catch (e) { done(); }
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+</script>
 </body>
-
 </html>
